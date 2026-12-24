@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sivakumar Store · premium e‑commerce</title>
+    <title>Bengaluru Luxe · premium e‑commerce</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
     <style>
         * {
             margin: 0;
@@ -14,18 +14,19 @@
         }
 
         :root {
-            --bg: #faf9f7;
+            --bg: #faf9f6;
             --surface: #ffffff;
             --ink: #1b1e24;
             --ink-soft: #4a4f5a;
             --muted: #8e8e93;
-            --gold: #c9a14b;
+            --gold: #b8860b;
+            --gold-light: #d4a843;
             --gold-soft: #e7d4a8;
             --gold-bg: #faf6ec;
-            --accent: #1f2b3c;
+            --accent: #1a2a3a;
             --success: #2ecc71;
             --shadow-sm: 0 12px 30px -8px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 28px 48px -12px rgba(201, 161, 75, 0.14);
+            --shadow-hover: 0 28px 48px -12px rgba(184, 134, 11, 0.16);
             --radius: 24px;
             --transition: 0.3s cubic-bezier(0.2, 0, 0, 1);
             --container: 1360px;
@@ -48,7 +49,21 @@
             box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.08);
             padding: 36px 44px 48px;
             transition: var(--transition);
-            border: 1px solid rgba(201, 161, 75, 0.12);
+            border: 1px solid rgba(184, 134, 11, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle Bangalore-inspired pattern */
+        .store-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #b8860b, #d4a843, #b8860b, #d4a843);
+            border-radius: 44px 44px 0 0;
         }
 
         /* ===== HEADER ===== */
@@ -75,26 +90,51 @@
             background: var(--gold-bg);
             padding: 12px;
             border-radius: 26px;
-            box-shadow: 0 8px 24px rgba(201, 161, 75, 0.12);
+            box-shadow: 0 8px 24px rgba(184, 134, 11, 0.12);
             line-height: 1;
+            position: relative;
+        }
+
+        .brand-icon::after {
+            content: 'BNG';
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            font-size: 0.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            background: white;
+            padding: 2px 6px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--gold-soft);
         }
 
         .brand h1 {
             font-family: 'Playfair Display', serif;
             font-size: 2.4rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.02em;
-            background: linear-gradient(145deg, #1f2b3c, #0d1624);
+            background: linear-gradient(145deg, #1a2a3a, #0d1624);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .brand h1 span {
-            background: linear-gradient(135deg, #c9a14b, #b58b36);
+            background: linear-gradient(135deg, #b8860b, #d4a843);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: 2px;
         }
 
         .header-actions {
@@ -118,7 +158,7 @@
         .search-box:focus-within {
             border-color: var(--gold);
             background: white;
-            box-shadow: 0 0 0 4px rgba(201, 161, 75, 0.12);
+            box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.12);
         }
 
         .search-box input {
@@ -149,7 +189,7 @@
         }
 
         .search-box button:hover {
-            background: #b58b36;
+            background: #9a6f09;
             transform: scale(1.05);
         }
 
@@ -209,9 +249,9 @@
 
         /* ===== HERO / BANNER ===== */
         .hero-banner {
-            background: linear-gradient(135deg, #1f2b3c 0%, #16202e 100%);
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a26 100%);
             border-radius: 32px;
-            padding: 48px 40px;
+            padding: 52px 48px;
             margin-bottom: 40px;
             display: flex;
             flex-wrap: wrap;
@@ -227,28 +267,40 @@
             content: '✦';
             position: absolute;
             right: -20px;
-            bottom: -60px;
-            font-size: 18rem;
-            color: rgba(201, 161, 75, 0.08);
+            bottom: -80px;
+            font-size: 20rem;
+            color: rgba(184, 134, 11, 0.06);
             pointer-events: none;
+        }
+
+        .hero-banner::before {
+            content: 'BENGALURU';
+            position: absolute;
+            top: 20px;
+            left: 48px;
+            font-size: 0.7rem;
+            letter-spacing: 6px;
+            color: rgba(184, 134, 11, 0.3);
+            font-weight: 700;
         }
 
         .hero-content h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
-            font-weight: 700;
+            font-size: 3rem;
+            font-weight: 800;
             letter-spacing: -0.02em;
             margin-bottom: 10px;
+            line-height: 1.15;
         }
 
         .hero-content h2 span {
-            color: var(--gold);
+            color: var(--gold-light);
         }
 
         .hero-content p {
             opacity: 0.8;
-            max-width: 440px;
-            margin-bottom: 24px;
+            max-width: 480px;
+            margin-bottom: 28px;
             font-size: 1.05rem;
         }
 
@@ -259,7 +311,7 @@
         }
 
         .btn-gold {
-            background: var(--gold);
+            background: linear-gradient(135deg, #b8860b, #d4a843);
             color: #1a1a1a;
             border: none;
             padding: 14px 32px;
@@ -271,13 +323,12 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 12px 24px -8px rgba(201, 161, 75, 0.3);
+            box-shadow: 0 12px 24px -8px rgba(184, 134, 11, 0.3);
         }
 
         .btn-gold:hover {
-            background: #b58b36;
             transform: translateY(-2px);
-            box-shadow: 0 18px 32px -8px rgba(201, 161, 75, 0.4);
+            box-shadow: 0 18px 32px -8px rgba(184, 134, 11, 0.4);
         }
 
         .btn-outline {
@@ -296,8 +347,8 @@
         }
 
         .btn-outline:hover {
-            border-color: var(--gold);
-            background: rgba(201, 161, 75, 0.08);
+            border-color: var(--gold-light);
+            background: rgba(184, 134, 11, 0.08);
         }
 
         /* ===== FEATURE CARDS ===== */
@@ -316,7 +367,7 @@
             align-items: center;
             gap: 16px;
             transition: var(--transition);
-            border: 1px solid rgba(201, 161, 75, 0.08);
+            border: 1px solid rgba(184, 134, 11, 0.08);
             cursor: default;
         }
 
@@ -324,7 +375,7 @@
             background: white;
             border-color: var(--gold);
             transform: translateY(-4px);
-            box-shadow: 0 16px 32px -12px rgba(201, 161, 75, 0.14);
+            box-shadow: 0 16px 32px -12px rgba(184, 134, 11, 0.14);
         }
 
         .feature-card i {
@@ -365,7 +416,7 @@
         .section-title h2 {
             font-family: 'Playfair Display', serif;
             font-size: 2rem;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--ink);
             letter-spacing: -0.02em;
             display: flex;
@@ -463,7 +514,7 @@
             position: absolute;
             top: 14px;
             right: 14px;
-            background: linear-gradient(135deg, #c9a14b, #b58b36);
+            background: linear-gradient(135deg, #b8860b, #d4a843);
             color: white;
             padding: 5px 16px;
             border-radius: 40px;
@@ -471,7 +522,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            box-shadow: 0 8px 16px -4px rgba(201, 161, 75, 0.4);
+            box-shadow: 0 8px 16px -4px rgba(184, 134, 11, 0.4);
             z-index: 2;
         }
 
@@ -531,7 +582,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 8px 16px -6px rgba(31, 43, 60, 0.2);
+            box-shadow: 0 8px 16px -6px rgba(26, 42, 58, 0.2);
         }
 
         .btn-add i {
@@ -543,11 +594,53 @@
             background: var(--gold);
             color: #1a1a1a;
             transform: translateY(-2px);
-            box-shadow: 0 14px 24px -8px rgba(201, 161, 75, 0.35);
+            box-shadow: 0 14px 24px -8px rgba(184, 134, 11, 0.35);
         }
 
         .btn-add:hover i {
             transform: rotate(90deg);
+        }
+
+        /* ===== LOCAL FLAVOR BANNER ===== */
+        .local-banner {
+            background: linear-gradient(135deg, #1a2a3a, #0f1a26);
+            border-radius: 28px;
+            padding: 28px 36px;
+            margin: 48px 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: white;
+            border-left: 6px solid var(--gold);
+        }
+
+        .local-banner-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .local-banner-content i {
+            font-size: 2.6rem;
+            color: var(--gold-light);
+        }
+
+        .local-banner-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .local-banner-content p {
+            opacity: 0.75;
+            font-size: 0.95rem;
+        }
+
+        .local-banner .btn-gold {
+            padding: 12px 28px;
+            font-size: 0.9rem;
         }
 
         /* ===== FOOTER ===== */
@@ -588,10 +681,13 @@
             }
             .brand h1 { font-size: 1.8rem; }
             .brand-icon { font-size: 2rem; padding: 10px; }
-            .hero-banner { padding: 32px 24px; }
+            .hero-banner { padding: 36px 28px; }
             .hero-content h2 { font-size: 2rem; }
+            .hero-banner::before { left: 28px; font-size: 0.6rem; }
             .feature-grid { grid-template-columns: 1fr 1fr; }
             .search-box { min-width: 180px; }
+            .local-banner { flex-direction: column; text-align: center; }
+            .local-banner-content { flex-direction: column; text-align: center; }
         }
 
         @media (max-width: 520px) {
@@ -603,6 +699,7 @@
             .cart-icon span { display: none; }
             .search-box { flex: 1; min-width: 120px; }
             .section-title h2 { font-size: 1.5rem; }
+            .hero-content h2 { font-size: 1.6rem; }
         }
     </style>
 </head>
@@ -614,7 +711,10 @@
     <header class="store-header">
         <div class="brand">
             <div class="brand-icon"><i class="fas fa-gem"></i></div>
-            <h1>Sivakumar <span>Store</span></h1>
+            <div>
+                <h1>Bengaluru <span>Luxe</span></h1>
+                <div class="brand-tagline">Namma City · Premium Picks</div>
+            </div>
         </div>
         <div class="header-actions">
             <div class="search-box">
@@ -635,8 +735,8 @@
     <!-- ===== HERO BANNER ===== -->
     <div class="hero-banner">
         <div class="hero-content">
-            <h2>Elevate your <span>lifestyle</span></h2>
-            <p>Premium picks, curated for the discerning shopper. Discover luxury essentials with exclusive member pricing.</p>
+            <h2>Elevate your <span>Bengaluru</span> lifestyle</h2>
+            <p>Premium picks curated for the discerning shopper. From Indiranagar to Whitefield — luxury essentials delivered to your doorstep.</p>
             <div class="hero-actions">
                 <button class="btn-gold"><i class="fas fa-bolt"></i> Shop Collection</button>
                 <button class="btn-outline"><i class="fas fa-tag"></i> View Offers</button>
@@ -648,7 +748,7 @@
     <section class="feature-grid">
         <div class="feature-card">
             <i class="fas fa-truck-fast"></i>
-            <div><h4>Complimentary Delivery</h4><p>on orders above ₹499</p></div>
+            <div><h4>Namma Delivery</h4><p>same‑day in Bengaluru</p></div>
         </div>
         <div class="feature-card">
             <i class="fas fa-rotate-left"></i>
@@ -666,7 +766,7 @@
 
     <!-- ===== TRENDING PRODUCTS ===== -->
     <div class="section-title">
-        <h2><i class="fas fa-fire"></i> Trending Now</h2>
+        <h2><i class="fas fa-fire"></i> Trending in Bengaluru</h2>
         <a href="#">View all <i class="fas fa-arrow-right"></i></a>
     </div>
 
@@ -744,8 +844,20 @@
         </div>
     </div>
 
+    <!-- ===== LOCAL BANNER ===== -->
+    <div class="local-banner">
+        <div class="local-banner-content">
+            <i class="fas fa-map-pin"></i>
+            <div>
+                <h3>Proudly Bengaluru</h3>
+                <p>Free delivery across Koramangala, Indiranagar, HSR & Whitefield</p>
+            </div>
+        </div>
+        <button class="btn-gold"><i class="fas fa-location-dot"></i> Check Pincode</button>
+    </div>
+
     <!-- ===== BESTSELLERS ===== -->
-    <div class="section-title" style="margin-top: 56px;">
+    <div class="section-title" style="margin-top: 48px;">
         <h2><i class="fas fa-crown"></i> Bestsellers</h2>
         <a href="#">More <i class="fas fa-arrow-right"></i></a>
     </div>
@@ -782,7 +894,7 @@
 
     <!-- ===== FOOTER ===== -->
     <footer class="store-footer">
-        <span>© 2026 Sivakumar Store — All rights reserved. Crafted with <i class="fas fa-heart" style="color: var(--gold);"></i></span>
+        <span>© 2026 Bengaluru Luxe — All rights reserved. Crafted with <i class="fas fa-heart" style="color: var(--gold);"></i> in Namma Bengaluru</span>
         <div class="social">
             <i class="fab fa-instagram"></i>
             <i class="fab fa-twitter"></i>
@@ -799,90 +911,4 @@
     const cartCountEl = document.getElementById('cartCount');
     const cartBtn = document.getElementById('cartBtn');
 
-    // Add to cart buttons
-    document.querySelectorAll('.btn-add').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const originalHTML = this.innerHTML;
-            cartCount++;
-            cartCountEl.textContent = cartCount;
-
-            // Visual feedback
-            this.innerHTML = '<i class="fas fa-check-circle"></i> Added';
-            this.style.background = 'var(--gold)';
-            this.style.color = '#1a1a1a';
-            this.disabled = true;
-
-            setTimeout(() => {
-                this.innerHTML = originalHTML;
-                this.style.background = '';
-                this.style.color = '';
-                this.disabled = false;
-            }, 1200);
-        });
-    });
-
-    // Cart button click
-    cartBtn.addEventListener('click', () => {
-        alert(`🛒 You have ${cartCount} items in your cart.\n\nCheckout is a demo.`);
-    });
-
-    // ===== SEARCH =====
-    const searchInput = document.getElementById('searchInput');
-    const searchBtn = document.getElementById('searchBtn');
-
-    function performSearch() {
-        const query = searchInput.value.trim().toLowerCase();
-        const cards = document.querySelectorAll('.product-card');
-
-        cards.forEach(card => {
-            const title = card.querySelector('h3').textContent.toLowerCase();
-            if (!query || title.includes(query)) {
-                card.style.display = '';
-                card.style.opacity = '1';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-
-        if (query) {
-            // scroll to first visible result
-            const firstVisible = document.querySelector('.product-card[style=""]');
-            if (firstVisible) {
-                firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-    }
-
-    searchBtn.addEventListener('click', performSearch);
-    searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') performSearch();
-    });
-
-    // Clear search when input is empty
-    searchInput.addEventListener('input', () => {
-        if (searchInput.value.trim() === '') {
-            document.querySelectorAll('.product-card').forEach(card => {
-                card.style.display = '';
-                card.style.opacity = '1';
-            });
-        }
-    });
-
-    // ===== HERO BUTTONS =====
-    document.querySelector('.btn-gold').addEventListener('click', () => {
-        document.getElementById('trendingGrid').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.querySelector('.btn-outline').addEventListener('click', () => {
-        alert('✨ Exclusive offers coming soon. Stay tuned!');
-    });
-
-    // ===== PROFILE CLICK =====
-    document.querySelector('.profile').addEventListener('click', () => {
-        alert('👤 Profile section — demo only.');
-    });
-</script>
-
-</body>
-</html>
+   
