@@ -14,19 +14,20 @@
         }
 
         :root {
-            --bg: #faf9f6;
+            --bg: #f7f5f0;
             --surface: #ffffff;
-            --ink: #1b1e24;
+            --ink: #16181d;
             --ink-soft: #4a4f5a;
             --muted: #8e8e93;
+            --accent: #c8102e;
+            --accent-soft: #fceaea;
             --gold: #b8860b;
             --gold-light: #d4a843;
-            --gold-soft: #e7d4a8;
             --gold-bg: #faf6ec;
-            --accent: #1a2a3a;
+            --teal: #0f6b5c;
             --success: #2ecc71;
-            --shadow-sm: 0 12px 30px -8px rgba(0, 0, 0, 0.04);
-            --shadow-hover: 0 28px 48px -12px rgba(184, 134, 11, 0.16);
+            --shadow-sm: 0 12px 30px -8px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 28px 48px -12px rgba(200, 16, 46, 0.12);
             --radius: 24px;
             --transition: 0.3s cubic-bezier(0.2, 0, 0, 1);
             --container: 1360px;
@@ -46,23 +47,22 @@
             margin: 0 auto;
             background: var(--surface);
             border-radius: 44px;
-            box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.09);
             padding: 36px 44px 48px;
             transition: var(--transition);
-            border: 1px solid rgba(184, 134, 11, 0.12);
+            border: 1px solid rgba(200, 16, 46, 0.08);
             position: relative;
             overflow: hidden;
         }
 
-        /* subtle Bangalore-inspired pattern */
         .store-wrapper::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #b8860b, #d4a843, #b8860b, #d4a843);
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent), var(--gold));
             border-radius: 44px 44px 0 0;
         }
 
@@ -86,11 +86,11 @@
 
         .brand-icon {
             font-size: 2.8rem;
-            color: var(--gold);
-            background: var(--gold-bg);
+            color: var(--accent);
+            background: var(--accent-soft);
             padding: 12px;
             border-radius: 26px;
-            box-shadow: 0 8px 24px rgba(184, 134, 11, 0.12);
+            box-shadow: 0 8px 24px rgba(200, 16, 46, 0.12);
             line-height: 1;
             position: relative;
         }
@@ -102,12 +102,12 @@
             right: -4px;
             font-size: 0.5rem;
             font-weight: 800;
-            color: var(--gold);
+            color: var(--accent);
             background: white;
             padding: 2px 6px;
             border-radius: 20px;
             letter-spacing: 0.5px;
-            border: 1px solid var(--gold-soft);
+            border: 1px solid #f5c6c6;
         }
 
         .brand h1 {
@@ -115,14 +115,14 @@
             font-size: 2.4rem;
             font-weight: 800;
             letter-spacing: -0.02em;
-            background: linear-gradient(145deg, #1a2a3a, #0d1624);
+            background: linear-gradient(145deg, #16181d, #2a2d34);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .brand h1 span {
-            background: linear-gradient(135deg, #b8860b, #d4a843);
+            background: linear-gradient(135deg, var(--accent), #e63946);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -130,7 +130,7 @@
 
         .brand-tagline {
             font-size: 0.7rem;
-            letter-spacing: 2px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             color: var(--muted);
             font-weight: 600;
@@ -147,7 +147,7 @@
         .search-box {
             display: flex;
             align-items: center;
-            background: var(--gold-bg);
+            background: var(--accent-soft);
             border-radius: 60px;
             padding: 6px 6px 6px 20px;
             border: 1px solid transparent;
@@ -156,9 +156,9 @@
         }
 
         .search-box:focus-within {
-            border-color: var(--gold);
+            border-color: var(--accent);
             background: white;
-            box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.12);
+            box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.1);
         }
 
         .search-box input {
@@ -176,7 +176,7 @@
         }
 
         .search-box button {
-            background: var(--gold);
+            background: var(--accent);
             border: 0;
             color: white;
             width: 40px;
@@ -189,7 +189,7 @@
         }
 
         .search-box button:hover {
-            background: #9a6f09;
+            background: #a00d25;
             transform: scale(1.05);
         }
 
@@ -197,7 +197,7 @@
             position: relative;
             font-size: 1.5rem;
             color: var(--ink);
-            background: var(--gold-bg);
+            background: var(--accent-soft);
             padding: 12px 20px;
             border-radius: 60px;
             transition: var(--transition);
@@ -209,12 +209,12 @@
         }
 
         .cart-icon:hover {
-            border-color: var(--gold);
+            border-color: var(--accent);
             background: white;
         }
 
         .cart-badge {
-            background: var(--gold);
+            background: var(--accent);
             color: white;
             font-size: 0.75rem;
             font-weight: 700;
@@ -227,7 +227,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: var(--gold-bg);
+            background: var(--accent-soft);
             padding: 8px 20px 8px 14px;
             border-radius: 60px;
             font-weight: 500;
@@ -238,18 +238,18 @@
         }
 
         .profile:hover {
-            border-color: var(--gold);
+            border-color: var(--accent);
             background: white;
         }
 
         .profile i {
             font-size: 1.6rem;
-            color: var(--gold);
+            color: var(--accent);
         }
 
         /* ===== HERO / BANNER ===== */
         .hero-banner {
-            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a26 100%);
+            background: linear-gradient(135deg, #16181d 0%, #2a2d34 100%);
             border-radius: 32px;
             padding: 52px 48px;
             margin-bottom: 40px;
@@ -264,12 +264,16 @@
         }
 
         .hero-banner::after {
-            content: '✦';
+            content: '';
             position: absolute;
-            right: -20px;
-            bottom: -80px;
-            font-size: 20rem;
-            color: rgba(184, 134, 11, 0.06);
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 55%;
+            background: url('https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            opacity: 0.28;
+            mask-image: linear-gradient(to left, rgba(0,0,0,0.9), rgba(0,0,0,0));
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.9), rgba(0,0,0,0));
             pointer-events: none;
         }
 
@@ -280,8 +284,14 @@
             left: 48px;
             font-size: 0.7rem;
             letter-spacing: 6px;
-            color: rgba(184, 134, 11, 0.3);
+            color: rgba(200, 16, 46, 0.5);
             font-weight: 700;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
         }
 
         .hero-content h2 {
@@ -310,9 +320,9 @@
             flex-wrap: wrap;
         }
 
-        .btn-gold {
-            background: linear-gradient(135deg, #b8860b, #d4a843);
-            color: #1a1a1a;
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #e63946);
+            color: white;
             border: none;
             padding: 14px 32px;
             border-radius: 60px;
@@ -323,12 +333,12 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 12px 24px -8px rgba(184, 134, 11, 0.3);
+            box-shadow: 0 12px 24px -8px rgba(200, 16, 46, 0.4);
         }
 
-        .btn-gold:hover {
+        .btn-accent:hover {
             transform: translateY(-2px);
-            box-shadow: 0 18px 32px -8px rgba(184, 134, 11, 0.4);
+            box-shadow: 0 18px 32px -8px rgba(200, 16, 46, 0.5);
         }
 
         .btn-outline {
@@ -348,7 +358,7 @@
 
         .btn-outline:hover {
             border-color: var(--gold-light);
-            background: rgba(184, 134, 11, 0.08);
+            background: rgba(212, 168, 67, 0.1);
         }
 
         /* ===== FEATURE CARDS ===== */
@@ -425,12 +435,12 @@
         }
 
         .section-title h2 i {
-            color: var(--gold);
+            color: var(--accent);
             font-size: 1.8rem;
         }
 
         .section-title a {
-            color: var(--gold);
+            color: var(--accent);
             font-weight: 600;
             text-decoration: none;
             border-bottom: 2px solid transparent;
@@ -441,7 +451,7 @@
         }
 
         .section-title a:hover {
-            border-bottom-color: var(--gold);
+            border-bottom-color: var(--accent);
             gap: 12px;
         }
 
@@ -455,7 +465,7 @@
         .product-card {
             background: white;
             border-radius: 32px;
-            padding: 22px 18px 24px;
+            padding: 0 0 24px;
             box-shadow: var(--shadow-sm);
             border: 1px solid #f0ece4;
             transition: var(--transition);
@@ -464,57 +474,44 @@
             align-items: center;
             text-align: center;
             position: relative;
+            overflow: hidden;
         }
 
         .product-card:hover {
             transform: translateY(-8px);
-            border-color: var(--gold);
+            border-color: var(--accent);
             box-shadow: var(--shadow-hover);
         }
 
         .product-img {
             width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 24px;
+            aspect-ratio: 4 / 3;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
-            margin-bottom: 14px;
             transition: var(--transition);
             position: relative;
             overflow: hidden;
             background: var(--gold-bg);
         }
 
-        .product-card:hover .product-img {
-            transform: scale(1.02);
-        }
-
-        .product-img .real-pic {
+        .product-img img {
             width: 100%;
             height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            border-radius: 24px;
+            object-fit: cover;
             transition: var(--transition);
-            background: linear-gradient(145deg, #fcf5ef, #f7ede5);
+            display: block;
         }
 
-        .product-img .real-pic.p1 { background: linear-gradient(135deg, #fce6d8, #f6d4c2); }
-        .product-img .real-pic.p2 { background: linear-gradient(135deg, #ddf0e6, #c7e2d4); }
-        .product-img .real-pic.p3 { background: linear-gradient(135deg, #fcf3dd, #f5e6c8); }
-        .product-img .real-pic.p4 { background: linear-gradient(135deg, #e3eafe, #d1dbf5); }
-        .product-img .real-pic.p5 { background: linear-gradient(135deg, #fce4e6, #f6d0d2); }
-        .product-img .real-pic.p6 { background: linear-gradient(135deg, #def0fa, #c6dff0); }
+        .product-card:hover .product-img img {
+            transform: scale(1.06);
+        }
 
         .badge-new {
             position: absolute;
             top: 14px;
             right: 14px;
-            background: linear-gradient(135deg, #b8860b, #d4a843);
+            background: linear-gradient(135deg, var(--accent), #e63946);
             color: white;
             padding: 5px 16px;
             border-radius: 40px;
@@ -522,38 +519,47 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            box-shadow: 0 8px 16px -4px rgba(184, 134, 11, 0.4);
+            box-shadow: 0 8px 16px -4px rgba(200, 16, 46, 0.4);
             z-index: 2;
         }
 
         .product-card h3 {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 700;
-            margin: 6px 0 4px;
+            margin: 18px 18px 4px;
             color: var(--ink);
             letter-spacing: -0.01em;
         }
 
+        .product-cat {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
         .product-card .price {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 800;
             color: var(--ink);
             letter-spacing: -0.02em;
+            margin-top: 8px;
         }
 
         .product-card .price small {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 400;
             color: var(--muted);
             text-decoration: line-through;
-            margin-left: 10px;
+            margin-left: 8px;
         }
 
         .product-card .rating {
             color: #f5b342;
             margin: 8px 0 16px;
             letter-spacing: 2px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -561,19 +567,19 @@
 
         .product-card .rating span {
             color: var(--muted);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             letter-spacing: 0;
             font-weight: 500;
         }
 
         .btn-add {
-            background: var(--accent);
+            background: var(--ink);
             color: white;
             border: none;
             padding: 13px 24px;
             border-radius: 60px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             width: 100%;
             max-width: 190px;
             cursor: pointer;
@@ -582,7 +588,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 8px 16px -6px rgba(26, 42, 58, 0.2);
+            box-shadow: 0 8px 16px -6px rgba(22, 24, 29, 0.2);
         }
 
         .btn-add i {
@@ -591,10 +597,9 @@
         }
 
         .btn-add:hover {
-            background: var(--gold);
-            color: #1a1a1a;
+            background: var(--accent);
             transform: translateY(-2px);
-            box-shadow: 0 14px 24px -8px rgba(184, 134, 11, 0.35);
+            box-shadow: 0 14px 24px -8px rgba(200, 16, 46, 0.35);
         }
 
         .btn-add:hover i {
@@ -603,7 +608,7 @@
 
         /* ===== LOCAL FLAVOR BANNER ===== */
         .local-banner {
-            background: linear-gradient(135deg, #1a2a3a, #0f1a26);
+            background: linear-gradient(135deg, #0f6b5c, #0a4a40);
             border-radius: 28px;
             padding: 28px 36px;
             margin: 48px 0 24px;
@@ -613,13 +618,27 @@
             flex-wrap: wrap;
             gap: 20px;
             color: white;
-            border-left: 6px solid var(--gold);
+            border-left: 6px solid var(--gold-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .local-banner::after {
+            content: '🌿';
+            position: absolute;
+            right: 20px;
+            bottom: -10px;
+            font-size: 6rem;
+            opacity: 0.12;
+            pointer-events: none;
         }
 
         .local-banner-content {
             display: flex;
             align-items: center;
             gap: 20px;
+            position: relative;
+            z-index: 1;
         }
 
         .local-banner-content i {
@@ -634,13 +653,15 @@
         }
 
         .local-banner-content p {
-            opacity: 0.75;
+            opacity: 0.8;
             font-size: 0.95rem;
         }
 
-        .local-banner .btn-gold {
+        .local-banner .btn-accent {
             padding: 12px 28px;
             font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
         }
 
         /* ===== FOOTER ===== */
@@ -669,7 +690,7 @@
         }
 
         .store-footer .social i:hover {
-            color: var(--gold);
+            color: var(--accent);
             transform: translateY(-2px);
         }
 
@@ -682,6 +703,7 @@
             .brand h1 { font-size: 1.8rem; }
             .brand-icon { font-size: 2rem; padding: 10px; }
             .hero-banner { padding: 36px 28px; }
+            .hero-banner::after { width: 100%; opacity: 0.15; }
             .hero-content h2 { font-size: 2rem; }
             .hero-banner::before { left: 28px; font-size: 0.6rem; }
             .feature-grid { grid-template-columns: 1fr 1fr; }
@@ -738,7 +760,7 @@
             <h2>Elevate your <span>Bengaluru</span> lifestyle</h2>
             <p>Premium picks curated for the discerning shopper. From Indiranagar to Whitefield — luxury essentials delivered to your doorstep.</p>
             <div class="hero-actions">
-                <button class="btn-gold"><i class="fas fa-bolt"></i> Shop Collection</button>
+                <button class="btn-accent"><i class="fas fa-bolt"></i> Shop Collection</button>
                 <button class="btn-outline"><i class="fas fa-tag"></i> View Offers</button>
             </div>
         </div>
@@ -774,10 +796,11 @@
         <!-- product 1 -->
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic p1">👟</div>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Nike Air Zoom Lite sneaker" loading="lazy">
                 <span class="badge-new">new</span>
             </div>
             <h3>Air Zoom Lite</h3>
+            <div class="product-cat">Footwear</div>
             <div class="price">₹3,499 <small>₹5,999</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(4.8)</span></div>
             <button class="btn-add" data-id="1"><i class="fas fa-plus-circle"></i> Add to cart</button>
@@ -786,10 +809,11 @@
         <!-- product 2 -->
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic p2">🎧</div>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Studio Pro ANC headphones" loading="lazy">
                 <span class="badge-new">new</span>
             </div>
             <h3>Studio Pro ANC</h3>
+            <div class="product-cat">Audio</div>
             <div class="price">₹2,199 <small>₹3,499</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(5.0)</span></div>
             <button class="btn-add" data-id="2"><i class="fas fa-plus-circle"></i> Add to cart</button>
@@ -798,10 +822,11 @@
         <!-- product 3 -->
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic p3">⌚</div>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="FitSmart Watch" loading="lazy">
                 <span class="badge-new">sale</span>
             </div>
             <h3>FitSmart Watch</h3>
+            <div class="product-cat">Wearables</div>
             <div class="price">₹4,299 <small>₹6,999</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(4.7)</span></div>
             <button class="btn-add" data-id="3"><i class="fas fa-plus-circle"></i> Add to cart</button>
@@ -810,10 +835,11 @@
         <!-- product 4 -->
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic p4">💻</div>
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80" alt="UltraBook Air laptop" loading="lazy">
                 <span class="badge-new">hot</span>
             </div>
             <h3>UltraBook Air</h3>
+            <div class="product-cat">Laptops</div>
             <div class="price">₹54,999 <small>₹69,999</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(4.9)</span></div>
             <button class="btn-add" data-id="4"><i class="fas fa-plus-circle"></i> Add to cart</button>
@@ -822,10 +848,11 @@
         <!-- product 5 -->
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic p5">📱</div>
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="Pixel 8 Pro smartphone" loading="lazy">
                 <span class="badge-new">trend</span>
             </div>
             <h3>Pixel 8 Pro</h3>
+            <div class="product-cat">Smartphones</div>
             <div class="price">₹72,999 <small>₹89,999</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(4.8)</span></div>
             <button class="btn-add" data-id="5"><i class="fas fa-plus-circle"></i> Add to cart</button>
@@ -834,10 +861,11 @@
         <!-- product 6 -->
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic p6">🖥️</div>
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="Curve Monitor 32 inch" loading="lazy">
                 <span class="badge-new">new</span>
             </div>
             <h3>Curve Monitor 32"</h3>
+            <div class="product-cat">Displays</div>
             <div class="price">₹22,499 <small>₹29,999</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(4.9)</span></div>
             <button class="btn-add" data-id="6"><i class="fas fa-plus-circle"></i> Add to cart</button>
@@ -853,7 +881,7 @@
                 <p>Free delivery across Koramangala, Indiranagar, HSR & Whitefield</p>
             </div>
         </div>
-        <button class="btn-gold"><i class="fas fa-location-dot"></i> Check Pincode</button>
+        <button class="btn-accent"><i class="fas fa-location-dot"></i> Check Pincode</button>
     </div>
 
     <!-- ===== BESTSELLERS ===== -->
@@ -865,50 +893,19 @@
     <div class="product-grid" style="margin-bottom: 12px;" id="bestsellerGrid">
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic" style="background: linear-gradient(135deg, #fde7d9, #fad5bf);">☕</div>
+                <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80" alt="Coffee mug" loading="lazy">
             </div>
             <h3>Mug & Co.</h3>
+            <div class="product-cat">Home</div>
             <div class="price">₹649 <small>₹899</small></div>
             <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>(4.6)</span></div>
             <button class="btn-add" data-id="7"><i class="fas fa-plus-circle"></i> Add</button>
         </div>
         <div class="product-card">
             <div class="product-img">
-                <div class="real-pic" style="background: linear-gradient(135deg, #dff0f5, #c5dfe8);">🪑</div>
+                <img src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=80" alt="Ergonomic office chair" loading="lazy">
             </div>
             <h3>Ergo Chair</h3>
+            <div class="product-cat">Furniture</div>
             <div class="price">₹8,499 <small>₹11,999</small></div>
-            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(4.9)</span></div>
-            <button class="btn-add" data-id="8"><i class="fas fa-plus-circle"></i> Add</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img">
-                <div class="real-pic" style="background: linear-gradient(135deg, #f2e6d0, #e8d7b8);">🕶️</div>
-            </div>
-            <h3>Aviator Shades</h3>
-            <div class="price">₹1,299 <small>₹1,999</small></div>
-            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>(5.0)</span></div>
-            <button class="btn-add" data-id="9"><i class="fas fa-plus-circle"></i> Add</button>
-        </div>
-    </div>
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="store-footer">
-        <span>© 2026 Bengaluru Luxe — All rights reserved. Crafted with <i class="fas fa-heart" style="color: var(--gold);"></i> in Namma Bengaluru</span>
-        <div class="social">
-            <i class="fab fa-instagram"></i>
-            <i class="fab fa-twitter"></i>
-            <i class="fab fa-youtube"></i>
-            <i class="fab fa-github"></i>
-        </div>
-    </footer>
-
-</div>
-
-<script>
-    // ===== CART INTERACTION =====
-    let cartCount = 4;
-    const cartCountEl = document.getElementById('cartCount');
-    const cartBtn = document.getElementById('cartBtn');
-
-   
+            <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i
